@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>ระบบฝากขาย</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background: #f0f0f0;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        .card {
+            background: #fff;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 15px;
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        a.button {
+            text-decoration: none;
+            padding: 8px 12px;
+            background: #4CAF50;
+            color: white;
+            border-radius: 5px;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            background: #ddd; /* กรณีไม่มีรูป */
+        }
+    </style>
+</head>
+
+<body>
+    <h1>สินค้าที่ฝากขาย</h1>
+    <a href="{{ url_for('add_item') }}" class="button">+ ฝากขายสินค้าใหม่</a>
+
+    <div class="grid">
+        {% for item in items %}
+        <div class="card">
+            {% if item.flyweight.image_filename %}
+            <img class="product-image"
+                 src="{{ url_for('static', filename='uploads/' + item.flyweight.image_filename) }}"
+                 alt="{{ item.flyweight.name }}">
+            {% else %}
+            <div class="product-image"></div> <!-- กรณีไม่มีรูป -->
+            {% endif %}
+            <b>{{ item.flyweight.name }}</b> <br>
+            {{ item.flyweight.description }} <br>
+            ราคา: {{ item.price }} บาท <br>
+            ผู้ขาย: {{ item.seller }}
+        </div>
+        {% endfor %}
+    </div>
+</body>
+
+</html>
